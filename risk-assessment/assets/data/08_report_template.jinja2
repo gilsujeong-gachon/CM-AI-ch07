@@ -1,0 +1,92 @@
+# 건설현장 위험성평가 보고서
+
+*AI-assisted Construction Risk Assessment*
+
+## 1. 작업 개요
+
+{{ work_info }}
+
+## 2. 위험성평가 요약
+
+{% set high = risk_results | selectattr("risk_level", "equalto", "높음") | list | length %}
+{% set medium = risk_results | selectattr("risk_level", "equalto", "보통") | list | length %}
+{% set low = risk_results | selectattr("risk_level", "equalto", "낮음") | list | length %}
+
+| 전체 위험요인 | 높음 | 보통 | 낮음 |
+|---:|---:|---:|---:|
+| {{ risk_results | length }}개 | {{ high }}개 | {{ medium }}개 | {{ low }}개 |
+
+### 우선 관리 대상
+{% for r in risk_results | sort(attribute="risk_score", reverse=true) %}
+{% if r.risk_level == "높음" %}
+- **{{ r.hazard_id }}. {{ r.hazard }}** — {{ r.risk_score }}점
+{% endif %}
+{% endfor %}
+{% if high == 0 %}
+높음 등급에 해당하는 위험요인은 없음.
+{% endif %}
+
+## 3. 위험성평가 결과
+
+### 3.1 평가 기준
+
+본 위험성평가는 발생 가능성과 중대성을 각각 3단계로 구분하여 평가하는 위험성 추정 방식을 적용하였다.
+
+| 점수 | 발생 가능성 | 중대성 |
+|---|---|---|
+| 1 | 낮음 | 경미한 부상 |
+| 2 | 보통 | 치료 또는 휴업이 필요한 부상 |
+| 3 | 높음 | 사망 또는 중대한 부상 |
+
+**위험성 점수 = 발생 가능성 × 중대성**
+
+| 발생 가능성 / 중대성 | 1 | 2 | 3 |
+|---|---:|---:|---:|
+| 3 | 3 | 6 | 9 |
+| 2 | 2 | 4 | 6 |
+| 1 | 1 | 2 | 3 |
+
+- 낮음: 1~2점
+- 보통: 3~4점
+- 높음: 6~9점
+
+※ 본 평가 기준은 교육용 실습을 위해 설정한 기준이다.
+
+### 3.2 위험요인별 위험성평가표
+
+| ID | 유해·위험요인 | 가능성 | 중대성 | 점수 | 등급 |
+|---|---|---:|---:|---:|---|
+{% for r in risk_results -%}
+| {{ r.hazard_id }} | {{ r.hazard }} | {{ r.likelihood }} | {{ r.severity }} | {{ r.risk_score }} | {{ r.risk_level }} |
+{% endfor %}
+
+### 3.3 위험요인별 평가 근거
+{% for r in risk_results %}
+**{{ r.hazard_id }}. {{ r.hazard }}**
+- 발생 가능성: {{ r.likelihood }}점
+- 판단 근거: {{ r.likelihood_reason }}
+- 중대성: {{ r.severity }}점
+- 판단 근거: {{ r.severity_reason }}
+- 위험성: {{ r.risk_score }}점 ({{ r.risk_level }})
+- 추가 확인사항: {{ r.uncertainty }}
+
+{% endfor %}
+
+{{ decision_result }}
+
+## 8. 최종 검토 및 승인
+
+| 구분 | 확인 내용 |
+|---|---|
+| 현장정보 확인 | |
+| 관련 법령 검토 | |
+| 감소대책 적정성 검토 | |
+| 감소대책 이행 확인 | |
+| 위험성 재평가 결과 | |
+| 검토자 | |
+| 확인 일자 | |
+
+## 유의사항
+
+본 보고서는 AI 기반 위험성평가 초안으로 실제 현장의 위험성평가를 대체하지 않는다.
+현장 적용 전 현장관리자, 안전관리자 및 작업자의 검토와 확인이 필요하며, 작업 개시, 중지 및 재개에 관한 최종 판단은 현장 책임자가 수행한다.

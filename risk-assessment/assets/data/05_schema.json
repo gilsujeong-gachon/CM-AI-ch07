@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "properties": {
+    "risk_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hazard_id": {
+            "type": "string",
+            "description": "위험요인 고유 ID"
+          },
+          "hazard": {
+            "type": "string",
+            "description": "유해·위험요인"
+          },
+          "likelihood": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "description": "발생 가능성 점수, 1~3"
+          },
+          "likelihood_reason": {
+            "type": "string",
+            "description": "발생 가능성 판단 근거"
+          },
+          "severity": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "description": "중대성 점수, 1~3"
+          },
+          "severity_reason": {
+            "type": "string",
+            "description": "중대성 판단 근거"
+          },
+          "uncertainty": {
+            "type": "string",
+            "description": "불확실성 및 추가 확인사항"
+          }
+        },
+        "required": [
+          "hazard_id",
+          "hazard",
+          "likelihood",
+          "likelihood_reason",
+          "severity",
+          "severity_reason",
+          "uncertainty"
+        ],
+        "additionalProperties": false
+      },
+      "description": "위험요인별 위험성 평가 결과"
+    }
+  },
+  "required": [
+    "risk_assessments"
+  ],
+  "additionalProperties": false
+}

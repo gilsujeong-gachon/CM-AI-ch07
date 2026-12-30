@@ -1,0 +1,100 @@
+```html
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>건설현장 위험성평가 보고서</title>
+<style>
+:root{--navy:#203d56;--muted:#53677a;--line:#d8e1e8;--pale:#f1f5f8;--red:#a12d35;--amber:#805a10;--green:#276843}
+*{box-sizing:border-box}body{margin:0;background:#e9eef3;color:#223140;font:14px/1.65 'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:960px;margin:30px auto;padding:42px 48px;background:white;box-shadow:0 6px 28px #203d5618;border-radius:10px}
+header{border-top:5px solid var(--navy);padding:20px 0 18px;border-bottom:1px solid var(--line);margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--muted);font-weight:700}h1{font-size:29px;line-height:1.35;color:var(--navy);margin:10px 0 6px}h2{font-size:19px;color:var(--navy);margin:26px 0 13px;padding-bottom:6px;border-bottom:2px solid var(--line)}h3{font-size:15px;color:var(--navy);margin:18px 0 7px}h4,h5,h6{color:var(--navy);margin:12px 0 6px}p{margin:6px 0 10px}ul,ol{padding-left:22px;margin:6px 0 12px}li{margin:4px 0}.muted{color:var(--muted);font-size:12px}.toolbar{display:flex;justify-content:flex-end;margin-bottom:12px}button{background:var(--navy);color:white;border:0;padding:9px 16px;border-radius:5px;font:inherit;cursor:pointer}.info{background:var(--pale);padding:14px 18px;border-left:4px solid var(--navy);border-radius:4px;white-space:pre-wrap}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 16px}.metric{padding:13px 8px;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--pale);font-weight:600}.metric b{display:block;font-size:30px;line-height:1.25;margin-top:4px}.high{background:#fce9e8;color:var(--red)}.medium{background:#fff2d5;color:var(--amber)}.low{background:#e5f3e9;color:var(--green)}.visuals{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{border:1px solid var(--line);border-radius:6px;padding:12px 16px}.panel h3{margin:0 0 10px}.bar{display:flex;height:20px;background:#e7edf2;border-radius:4px;overflow:hidden;margin:16px 0 8px}.bar span{min-width:0}.bar .high{background:#b7464b}.bar .medium{background:#d8a434}.bar .low{background:#55986b}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px}.legend span{padding:2px 7px;border-radius:4px}.matrix{width:100%;table-layout:fixed;margin:4px 0 0}.matrix td,.matrix th{text-align:center;padding:6px}.matrix th{background:#e8eef3;color:var(--navy)}table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:13px;table-layout:auto}th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere}th{background:var(--navy);color:white;font-weight:600}tbody tr:nth-child(even){background:#f6f8fa}.scoretable{table-layout:fixed}.scoretable td:not(:nth-child(2)),.scoretable th:not(:nth-child(2)){text-align:center;vertical-align:middle}.scoretable col:nth-child(1){width:9%}.scoretable col:nth-child(2){width:49%}.scoretable col:nth-child(3),.scoretable col:nth-child(4){width:10%}.scoretable col:nth-child(5){width:9%}.scoretable col:nth-child(6){width:13%}.pill{font-size:12px;font-weight:700;display:inline-block;padding:3px 9px;border-radius:4px;white-space:nowrap}.reason{border-left:3px solid var(--line);padding:0 12px;margin:12px 0 16px}.reason h3{margin:0 0 6px}.reason p{margin:4px 0}.decision h3{background:var(--pale);padding:8px 10px;border-left:3px solid var(--navy)}.decision table.narrow-first th:first-child{width:12%}.decision table.narrow-two th:nth-child(2){width:13%}.decision pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.approval td:last-child{height:32px}.notice{background:var(--pale);border-left:4px solid var(--navy);padding:12px 16px;font-size:12px;margin-top:20px}footer{border-top:1px solid var(--line);margin-top:24px;padding-top:10px;font-size:11px;color:var(--muted)}
+@media(max-width:650px){main{margin:0;padding:20px 14px;border-radius:0}.visuals{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:24px}.scoretable{font-size:11px}.scoretable td,.scoretable th{padding:5px 3px}}
+@page{size:A4;margin:15mm 14mm 16mm}
+@media print{html,body{background:white!important}body{font-size:10pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0}.toolbar{display:none!important}header{padding:12px 0;margin-bottom:12px}h1{font-size:22pt}h2{font-size:15pt;margin:18px 0 9px}h3{font-size:12pt}h2,h3,h4,h5,h6{break-after:avoid;page-break-after:avoid}table{font-size:9pt}thead{display:table-header-group}tr,.metric,.panel,.info{break-inside:avoid;page-break-inside:avoid}.reason{break-inside:avoid;page-break-inside:avoid}p,li{orphans:2;widows:2}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.visuals{grid-template-columns:1fr 1fr}.notice{break-inside:avoid}.decision table{table-layout:auto}}
+.decision li.nested{margin-left:1.4em;list-style:circle}.decision h4{margin:14px 0 7px;color:var(--navy)}.decision p{margin:7px 0}.decision hr{border:0;border-top:1px solid var(--line);margin:20px 0}.analysis-table th:first-child{width:14%}.analysis-table td{overflow-wrap:anywhere}.decision h2{break-after:avoid}.decision h3{break-after:avoid}
+
+.site-figure{margin:14px 0 20px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:10px;background:#f6f8fa;break-inside:avoid;page-break-inside:avoid}.site-figure img{display:block;max-width:100%;max-height:360px;width:auto;height:auto;margin:0 auto;object-fit:contain}.site-figure figcaption{font-size:12px;color:var(--muted);margin-top:7px}.site-missing{font-size:12px;color:var(--muted);margin:10px 0}@media print{.site-figure img{max-height:85mm}.site-figure{padding:6px;margin:10px 0 14px}}
+</style>
+</head>
+<body><main>
+{% set total = risk_results | length %}
+{% set high = risk_results | selectattr('risk_level','equalto','높음') | list | length %}
+{% set medium = risk_results | selectattr('risk_level','equalto','보통') | list | length %}
+{% set low = risk_results | selectattr('risk_level','equalto','낮음') | list | length %}
+{% set other = total - high - medium - low %}
+<div class="toolbar"><button onclick="window.print()">PDF 저장 / 인쇄</button></div>
+<header><div class="eyebrow">CONSTRUCTION SAFETY MANAGEMENT</div><h1>건설현장 위험성평가 보고서</h1><p class="muted">AI-assisted Construction Risk Assessment · 교육용 초안 / 관리자 검토 필요</p></header>
+<section><h2>1. 작업 개요</h2><div class="info">{{ work_info | e | replace('`','&#96;') }}</div>
+{% set photo = site_image_data | default('', true) | trim %}
+{% if photo and photo|length <= 200000 and (photo.startswith('data:image/jpeg;base64,') or photo.startswith('data:image/png;base64,') or photo.startswith('data:image/webp;base64,') or photo.startswith('data:image/gif;base64,')) %}
+<figure class="site-figure"><img src="{{ photo | e }}" alt="위험성평가에 입력한 건설현장 사진"><figcaption>그림 1. 위험성평가 입력 현장 사진 (사용자 제공)</figcaption></figure>
+{% elif photo %}
+<p class="site-missing">현장 사진을 표시하지 못했습니다. 입력 파일의 형식 및 크기(150KB 이하 권장)를 확인한 뒤 다시 실행하십시오.</p>
+{% else %}
+<p class="site-missing">현장 사진 데이터가 연결되지 않았습니다. 사진을 포함하려면 이미지 변환 노드의 text 출력을 연결하십시오.</p>
+{% endif %}
+</section>
+<section><h2>2. 위험성평가 요약</h2>
+<div class="metrics"><div class="metric">전체 위험요인<b>{{ total }}</b></div><div class="metric high">높음<b>{{ high }}</b></div><div class="metric medium">보통<b>{{ medium }}</b></div><div class="metric low">낮음<b>{{ low }}</b></div></div>
+{% if other %}<p class="muted">분류 확인 필요: {{ other }}개</p>{% endif %}
+<div class="visuals"><div class="panel"><h3>위험성 매트릭스</h3><table class="matrix"><thead><tr><th>가능성 ↓<br>중대성 →</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+{% for l in [3,2,1] %}<tr><th>{{ l }}</th>{% for s in [1,2,3] %}{% set score = l*s %}<td class="{{ 'high' if score >= 6 else ('medium' if score >= 3 else 'low') }}"><b>{{ score }}</b></td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div><div class="panel"><h3>위험등급 분포</h3><div class="bar" role="img" aria-label="높음 {{ high }}개, 보통 {{ medium }}개, 낮음 {{ low }}개">{% if total %}<span class="high" style="width:{{ 100*high/total }}%"></span><span class="medium" style="width:{{ 100*medium/total }}%"></span><span class="low" style="width:{{ 100*low/total }}%"></span>{% endif %}</div><div class="legend"><span class="high">높음 {{ high }}개</span><span class="medium">보통 {{ medium }}개</span><span class="low">낮음 {{ low }}개</span></div><p class="muted">높음 등급 비율: {% if total %}{{ (100*high/total)|round(1) }}%{% else %}해당 없음{% endif %}</p></div></div>
+<h3>우선 관리 대상 (높음 등급)</h3>{% if high %}<ul>{% for r in risk_results | sort(attribute='risk_score',reverse=true) %}{% if r.risk_level == '높음' %}<li><b>{{ r.hazard_id | e }}</b> · {{ r.hazard | e | replace('`','&#96;') }} <span class="pill high">{{ r.risk_score }}점</span></li>{% endif %}{% endfor %}</ul>{% else %}<p>높음 등급 위험요인 없음. 필수 안전조치 검토는 별도로 수행한다.</p>{% endif %}</section>
+<section><h2>3. 위험성평가 결과</h2><h3>3.1 평가 기준</h3><p><b>위험성 점수 = 발생 가능성 × 중대성</b></p><table><thead><tr><th>점수</th><th>발생 가능성</th><th>중대성</th></tr></thead><tbody><tr><td>1</td><td>낮음</td><td>경미한 부상</td></tr><tr><td>2</td><td>보통</td><td>치료 또는 휴업이 필요한 부상</td></tr><tr><td>3</td><td>높음</td><td>사망 또는 중대한 부상</td></tr></tbody></table><p class="muted">낮음 1~2점 · 보통 3~4점 · 높음 6~9점. 교육용 평가 기준이며 현장 기준을 대체하지 않는다.</p>
+<h3>3.2 위험요인별 위험성평가표</h3><table class="scoretable"><colgroup><col><col><col><col><col><col></colgroup><thead><tr><th>ID</th><th>유해·위험요인</th><th>가능성</th><th>중대성</th><th>점수</th><th>등급</th></tr></thead><tbody>
+{% for r in risk_results %}<tr><td>{{ r.hazard_id | e }}</td><td>{{ r.hazard | e | replace('`','&#96;') }}</td><td>{{ r.likelihood }}</td><td>{{ r.severity }}</td><td><b>{{ r.risk_score }}</b></td><td><span class="pill {{ 'high' if r.risk_level == '높음' else ('medium' if r.risk_level == '보통' else ('low' if r.risk_level == '낮음' else '')) }}">{{ r.risk_level | e }}</span></td></tr>{% endfor %}</tbody></table>
+<h3>3.3 위험요인별 평가 근거</h3>{% for r in risk_results %}<article class="reason"><h3>{{ r.hazard_id | e }}. {{ r.hazard | e | replace('`','&#96;') }}</h3><p><b>가능성 {{ r.likelihood }}점:</b> {{ r.likelihood_reason | e | replace('`','&#96;') }}</p><p><b>중대성 {{ r.severity }}점:</b> {{ r.severity_reason | e | replace('`','&#96;') }}</p><p><b>추가 확인사항:</b> {{ r.uncertainty | e | replace('`','&#96;') }}</p></article>{% endfor %}</section>
+<!-- LLM Markdown의 주요 문법을 Jinja2에서 HTML로 변환한다. -->
+
+{% macro inline_md(value) -%}
+{%- set parts = value.split('**') -%}
+{%- for part in parts -%}
+{%- if loop.index0 % 2 == 1 and loop.index0 < parts|length - 1 -%}<strong>{{ part | e | replace('`','&#96;') | replace('&lt;br&gt;','<br>') | replace('&lt;br/&gt;','<br>') | replace('&lt;br /&gt;','<br>') }}</strong>
+{%- else -%}{{ part | e | replace('`','&#96;') | replace('&lt;br&gt;','<br>') | replace('&lt;br/&gt;','<br>') | replace('&lt;br /&gt;','<br>') }}{%- endif -%}
+{%- endfor -%}
+{%- endmacro %}
+{% macro md_cells(line, tag) -%}
+{%- for cell in line.strip().strip('|').split('|') -%}<{{ tag }}>{{ inline_md(cell.strip()) }}</{{ tag }}>{%- endfor -%}
+{%- endmacro %}
+{% set lines = decision_result.replace('\r\n','\n').replace('\r','\n').split('\n') %}
+{% set state = namespace(table=false, skip=false, list=false, fence=false) %}
+<section class="decision" id="decision">
+{% for line in lines %}
+{% set t = line.strip() %}
+{% set isrow = t.startswith('|') and t.endswith('|') %}
+{% if state.table and not isrow %}</tbody></table>{% set state.table = false %}{% endif %}
+{% if state.list and not (t.startswith('- ') or t.startswith('* ') or t.startswith('+ ') or t.startswith('• ')) %}</ul>{% set state.list=false %}{% endif %}
+{% if t.startswith('`' * 3) %}{% set state.fence = not state.fence %}
+{% elif state.skip %}{% set state.skip=false %}
+{% elif not t %}
+{% elif isrow %}
+{% if state.table %}<tr>{{ md_cells(t,'td') }}</tr>
+{% elif not loop.last %}
+{% set nxt=lines[loop.index].strip() %}
+{% set marker=nxt|replace('|','')|replace('-','')|replace(':','')|replace(' ','') %}
+{% if nxt.startswith('|') and '-' in nxt and not marker %}<table class="analysis-table"><thead><tr>{{ md_cells(t,'th') }}</tr></thead><tbody>{% set state.table=true %}{% set state.skip=true %}
+{% else %}<p>{{ inline_md(t) }}</p>{% endif %}
+{% else %}<p>{{ inline_md(t) }}</p>{% endif %}
+{% elif t.startswith('###### ') %}<h5>{{ inline_md(t[7:]) }}</h5>
+{% elif t.startswith('##### ') %}<h5>{{ inline_md(t[6:]) }}</h5>
+{% elif t.startswith('#### ') %}<h4>{{ inline_md(t[5:]) }}</h4>
+{% elif t.startswith('### ') %}<h3>{{ inline_md(t[4:]) }}</h3>
+{% elif t.startswith('## ') %}<h2>{{ inline_md(t[3:]) }}</h2>
+{% elif t.startswith('# ') %}<h2>{{ inline_md(t[2:]) }}</h2>
+{% elif t == '---' or t == '***' or t == '___' %}<hr>
+{% elif t.startswith('- ') or t.startswith('* ') or t.startswith('+ ') or t.startswith('• ') %}
+{% if not state.list %}<ul>{% set state.list=true %}{% endif %}<li{% if line.startswith('  ') or line.startswith('\t') %} class="nested"{% endif %}>{{ inline_md(t[2:]) }}</li>
+{% else %}<p>{{ inline_md(t) }}</p>{% endif %}
+{% endfor %}
+{% if state.table %}</tbody></table>{% endif %}{% if state.list %}</ul>{% endif %}
+</section>
+
+<section><h2>8. 최종 검토 및 승인</h2><table class="approval"><thead><tr><th style="width:40%">구분</th><th>확인 내용</th></tr></thead><tbody>{% for label in ['현장정보 확인','관련 법령 검토','감소대책 적정성 검토','감소대책 이행 확인','위험성 재평가 결과','검토자','확인 일자'] %}<tr><td>{{ label }}</td><td></td></tr>{% endfor %}</tbody></table></section>
+<div class="notice"><b>유의사항</b><p>본 보고서는 AI 기반 위험성평가 초안으로 실제 현장의 위험성평가를 대체하지 않는다. 현장 적용 전 현장관리자, 안전관리자 및 작업자의 검토와 확인이 필요하며, 작업 개시·중지·재개의 최종 판단은 현장 책임자가 수행한다.</p></div><footer>AI-assisted Construction Risk Assessment · 교육용 실습 보고서</footer>
+</main>
+
+</body></html>
+```
